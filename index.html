@@ -5,6 +5,60 @@
 @media(max-width:850px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 4%;background:#080c19;border-bottom:1px solid var(--line);flex-direction:column}.navlinks.open{display:flex}.menu-btn{display:block}.hero{grid-template-columns:1fr;padding-top:55px}.hero h1{font-size:clamp(3.5rem,14vw,6rem)}.cosmos{height:350px;min-height:0}.blackhole{width:270px;height:270px}.two-col{grid-template-columns:1fr;gap:24px}.cards{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr}.evidence{grid-template-columns:1fr 1fr}.section{padding:78px 0}}
 @media(max-width:560px){.nav{height:64px}.navlinks{top:64px}.progress{top:64px}.nav-btn{font-size:.72rem;padding:8px}.hero{min-height:auto;padding:65px 0}.hero h1{letter-spacing:-3px}.cosmos{height:285px}.blackhole{min-width:225px;min-height:225px;width:225px;height:225px}.section h2{letter-spacing:-1px}.cards,.evidence{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}.quiz{padding:19px}.slide-controls{right:9px;bottom:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* === FULL-SCREEN SLIDE DECK === */
+html{scroll-behavior:auto}
+body{overflow:hidden}
+main{position:relative;height:calc(100svh - 72px);overflow:hidden}
+main>section{display:none!important;position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bd965d #090d1b;padding:0!important}
+main>section.active{display:block!important;animation:slideIn .48s cubic-bezier(.2,.75,.25,1) both}
+main>section.active .reveal{opacity:1;transform:none}
+main>section.active .reveal:nth-child(2){animation:riseIn .55s .06s both}
+main>section.active .reveal:nth-child(3){animation:riseIn .55s .12s both}
+main>section.active .reveal:nth-child(4){animation:riseIn .55s .18s both}
+main>section.active .reveal:nth-child(5){animation:riseIn .55s .24s both}
+main>section.active .reveal:nth-child(6){animation:riseIn .55s .3s both}
+main>section.active .info-card{animation:cardPop .5s both}
+main>section.active .info-card:nth-child(2){animation-delay:.08s}
+main>section.active .info-card:nth-child(3){animation-delay:.16s}
+main>section.active .visual-card{animation:visualIn .7s .12s both}
+main>section.active .blackhole{animation:holePulse 5s ease-in-out infinite}
+main>section.active .orbit{animation:orbitSpin 24s linear infinite}
+main>section.active .orbit.two{animation:orbitSpin 32s linear infinite reverse}
+main>section.active .nebula{animation:nebulaDrift 16s ease-in-out infinite alternate}
+main>section.active .wrap{min-height:100%;padding-top:clamp(25px,5vh,58px);padding-bottom:clamp(25px,5vh,58px)}
+main>section#home{overflow-y:auto}
+main>section#home .hero{min-height:100%;padding-top:30px;padding-bottom:45px}
+main>section.section{border:0}
+main>section.section .wrap{display:flex;flex-direction:column;justify-content:center}
+main>section#conclusion .wrap{align-items:center;text-align:center}
+main>section#conclusion .sources{text-align:left}
+.topbar{position:relative}
+.progress{top:auto;bottom:0;height:3px;transition:width .35s ease}
+.slide-controls{right:22px;bottom:20px;gap:9px}
+.slide-controls button{width:44px;height:44px;border-radius:50%;font-size:1.1rem;backdrop-filter:blur(12px);transition:transform .2s,border-color .2s}
+.slide-controls button:hover{transform:scale(1.12);border-color:var(--gold)}
+.slide-hud{position:fixed;left:22px;bottom:25px;z-index:46;color:#aab4ca;font:600 .72rem "Space Grotesk";letter-spacing:2px;display:flex;align-items:center;gap:12px}
+.slide-hud b{color:var(--gold);font-size:.95rem}
+.slide-dots{display:flex;gap:5px}
+.slide-dots button{width:5px;height:5px;padding:0;border:0;border-radius:9px;background:#59647c;cursor:pointer;transition:width .25s,background .25s}
+.slide-dots button.active{width:22px;background:var(--gold)}
+.hero .scroll-cue{display:none}
+.presentation-mode main{height:100svh}
+.presentation-mode main>section#home .hero{min-height:100svh}
+.presentation-mode .topbar{display:none}
+.presentation-mode .progress{top:0;bottom:auto}
+.presentation-mode .slide-hud{bottom:25px}
+@keyframes slideIn{from{opacity:0;transform:translateX(42px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes cardPop{from{opacity:.35;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes visualIn{from{opacity:0;transform:scale(.94) rotate(-1deg)}to{opacity:1;transform:none}}
+@keyframes holePulse{0%,100%{filter:drop-shadow(0 0 28px #f18a4c44)}50%{filter:drop-shadow(0 0 52px #f18a4c99)}}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes nebulaDrift{to{transform:translate(-7vw,5vh) scale(1.12)}}
+@media(max-width:850px){main{height:calc(100svh - 72px)}main>section.active .wrap{padding-top:25px;padding-bottom:80px}main>section#home .hero{padding-bottom:65px}.slide-hud{left:12px;bottom:18px}.slide-controls{right:12px;bottom:10px}.slide-controls button{width:38px;height:38px}}
+@media(max-width:560px){main{height:calc(100svh - 64px)}.presentation-mode main{height:100svh}main>section.section .wrap{justify-content:flex-start}.slide-hud{bottom:17px;font-size:.62rem}.slide-dots{gap:3px}.slide-dots button{width:4px}.slide-dots button.active{width:15px}}
+@media(prefers-reduced-motion:reduce){main>section.active,main>section.active *,main>section.active:before{animation:none!important;transition:none!important}}
 </style></head><body><div class="stars"></div><div class="nebula"></div><div class="progress" id="progress"></div>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home">PHYSICS <b>/</b> COSMOS</a><nav class="navlinks" id="navlinks"><a href="#question">Mở đầu</a><a href="#definition">Lỗ đen</a><a href="#horizon">Chân trời sự kiện</a><a href="#spacetime">Không-thời gian</a><a href="#formation">Hình thành</a><a href="#evidence">Bằng chứng</a></nav><div><button class="nav-btn" id="presentBtn">▶ Trình chiếu</button><button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button></div></div></header>
 <main>
@@ -17,16 +71,27 @@
 <section class="section" id="evidence"><div class="wrap"><div class="kicker reveal">06 / Làm sao biết chúng tồn tại?</div><h2 class="reveal">Không nhìn thấy trực tiếp — vẫn có thể tìm ra</h2><p class="lead reveal">Các nhà khoa học quan sát những dấu vết mà lỗ đen để lại: chuyển động của sao, bức xạ từ khí nóng và sóng hấp dẫn khi các vật thể cực nặng hợp nhất.</p><div class="evidence reveal"><article><div class="art">EHT</div><h3>Ảnh bóng lỗ đen</h3><p>Năm 2019, dự án Event Horizon Telescope công bố hình ảnh đầu tiên về vùng bóng của lỗ đen M87*. Vòng sáng là bức xạ từ khí nóng xung quanh, không phải ánh sáng phát ra từ bên trong lỗ đen.</p></article><article><div class="art">LIGO</div><h3>Sóng hấp dẫn</h3><p>Năm 2015, LIGO lần đầu trực tiếp phát hiện sóng hấp dẫn, phù hợp với tín hiệu từ sự hợp nhất của hai lỗ đen. Đây là một cách “nghe” các sự kiện dữ dội trong vũ trụ.</p></article></div><div class="quote reveal">Bằng chứng khoa học không nhất thiết phải là nhìn thấy vật thể bằng mắt. Ta có thể nhận biết nó qua những tác động có thể đo đạc và kiểm chứng.</div></div></section>
 <section class="section" id="quiz"><div class="wrap"><div class="kicker reveal" style="text-align:center">07 / Kiểm tra nhanh</div><h2 class="reveal" style="text-align:center">Bạn đã giải mã được bí ẩn?</h2><p class="lead reveal" style="text-align:center;margin:auto">Thử trả lời ba câu hỏi để kiểm tra những kiến thức vừa khám phá.</p><div class="quiz reveal" id="quizBox"><div id="quizCount" class="eyebrow">CÂU 1 / 3</div><h3 id="quizQuestion">Điều gì định nghĩa chân trời sự kiện?</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="quiz-next" id="nextQuestion" hidden>Câu tiếp theo →</button></div></div></section>
 <section class="finale" id="conclusion"><div class="wrap reveal"><div class="kicker">08 / Khép lại hành trình</div><h2>Lỗ đen không chỉ là nơi ánh sáng dừng lại — mà là nơi hiểu biết của chúng ta được thử thách.</h2><p>Từ thuyết tương đối rộng đến những quan sát bằng kính thiên văn và máy dò sóng hấp dẫn, con người đang từng bước khám phá những vùng cực đoan nhất của vũ trụ.</p><a class="primary" href="#home">Quay lại từ đầu ↑</a><div class="sources"><b>Tài liệu tham khảo để tìm hiểu thêm</b><br><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener">NASA — Black Holes</a> · <a href="https://eventhorizontelescope.org/" target="_blank" rel="noopener">Event Horizon Telescope</a> · <a href="https://www.ligo.caltech.edu/" target="_blank" rel="noopener">LIGO Scientific Collaboration</a> · <a href="https://www.einstein-online.info/" target="_blank" rel="noopener">Einstein Online</a></div></div></section>
-</main><footer class="footer"><div class="wrap">PHYSICS / COSMOS · Website hỗ trợ bài thuyết trình Vật lý · Nội dung khái quát phục vụ học tập</div></footer><div class="slide-controls"><button id="prevSection" aria-label="Phần trước">←</button><button id="nextSection" aria-label="Phần tiếp">→</button></div>
+</main><footer class="footer"><div class="wrap">PHYSICS / COSMOS · Website hỗ trợ bài thuyết trình Vật lý · Nội dung khái quát phục vụ học tập</div></footer><div class="slide-hud"><span><b id="slideCurrent">01</b> / <span id="slideTotal">09</span></span><div class="slide-dots" id="slideDots"></div></div><div class="slide-controls"><button id="prevSection" aria-label="Phần trước">←</button><button id="nextSection" aria-label="Phần tiếp">→</button></div>
 <script>
 const $=s=>document.querySelector(s),sections=[...document.querySelectorAll("main section[id]")],progress=$("#progress");
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"}addEventListener("scroll",updateProgress,{passive:true});updateProgress();
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
 const navLinks=[...document.querySelectorAll(".navlinks a")],sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>sectionObserver.observe(s));
 $("#menuBtn").addEventListener("click",()=>$("#navlinks").classList.toggle("open"));navLinks.forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
-let presentation=false;function togglePresentation(){presentation=!presentation;document.body.classList.toggle("presentation-mode",presentation);$("#presentBtn").textContent=presentation?"✕ Thoát trình chiếu":"▶ Trình chiếu";if(presentation)goSection(0)}$("#presentBtn").addEventListener("click",togglePresentation);
-function goSection(delta){const current=sections.reduce((best,s,i)=>Math.abs(s.getBoundingClientRect().top)<Math.abs(sections[best].getBoundingClientRect().top)?i:best,0),next=Math.max(0,Math.min(sections.length-1,current+delta));sections[next].scrollIntoView({behavior:"smooth"})}$("#prevSection").addEventListener("click",()=>goSection(-1));$("#nextSection").addEventListener("click",()=>goSection(1));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&presentation)togglePresentation();if(presentation&&(e.key==="ArrowRight"||e.key==="PageDown"))goSection(1);if(presentation&&(e.key==="ArrowLeft"||e.key==="PageUp"))goSection(-1)});
+let presentation=false,currentSlide=0;
+const slideCount=sections.length;
+$("#slideTotal").textContent=String(slideCount).padStart(2,"0");
+const dots=$("#slideDots");
+sections.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Đến slide "+(i+1));b.addEventListener("click",()=>showSlide(i));dots.appendChild(b)});
+function showSlide(index){currentSlide=Math.max(0,Math.min(slideCount-1,index));sections.forEach((s,i)=>{s.classList.toggle("active",i===currentSlide);s.setAttribute("aria-hidden",i===currentSlide?"false":"true")});[...dots.children].forEach((b,i)=>b.classList.toggle("active",i===currentSlide));$("#slideCurrent").textContent=String(currentSlide+1).padStart(2,"0");progress.style.width=((currentSlide+1)/slideCount*100)+"%";navLinks.forEach(a=>a.classList.toggle("active",a.hash==="#"+sections[currentSlide].id));sections[currentSlide].scrollTop=0}
+function goSection(delta){showSlide(currentSlide+delta)}
+function togglePresentation(){presentation=!presentation;document.body.classList.toggle("presentation-mode",presentation);$("#presentBtn").textContent=presentation?"✕ Thoát trình chiếu":"▶ Trình chiếu"}
+$("#presentBtn").addEventListener("click",togglePresentation);
+$("#prevSection").addEventListener("click",()=>goSection(-1));$("#nextSection").addEventListener("click",()=>goSection(1));
+navLinks.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const i=sections.findIndex(s=>s.id===a.hash.slice(1));if(i>=0)showSlide(i)}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.closest(".navlinks"))return;a.addEventListener("click",e=>{const i=sections.findIndex(s=>s.id===a.hash.slice(1));if(i>=0){e.preventDefault();showSlide(i)}})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&presentation)togglePresentation();if(["ArrowRight","PageDown"," "].includes(e.key)&&!e.target.matches("button,input,textarea")){e.preventDefault();goSection(1)}if(["ArrowLeft","PageUp"].includes(e.key)&&!e.target.matches("button,input,textarea")){e.preventDefault();goSection(-1)}if(e.key==="Home"&&!e.target.matches("input,textarea"))showSlide(0);if(e.key==="End"&&!e.target.matches("input,textarea"))showSlide(slideCount-1)});
+showSlide(0);
 const questions=[{q:"Điều gì định nghĩa chân trời sự kiện?",a:["Bề mặt rắn của lỗ đen","Ranh giới mà từ bên trong đó tín hiệu không thể thoát ra ngoài","Vùng khí nóng phát sáng quanh lỗ đen"],correct:1,why:"Đúng! Chân trời sự kiện là ranh giới nhân quả: tín hiệu từ bên trong không thể đến được người quan sát ở xa."},{q:"Vì sao lỗ đen có thể làm ánh sáng bị bẻ cong?",a:["Vì ánh sáng có khối lượng nghỉ lớn","Vì không-thời gian bị cong bởi khối lượng và năng lượng","Vì ánh sáng mất năng lượng khi gặp bụi"],correct:1,why:"Chính xác! Theo thuyết tương đối rộng, ánh sáng đi theo đường trong hình học không-thời gian cong."},{q:"Nhà khoa học phát hiện lỗ đen bằng cách nào?",a:["Chỉ nhìn thấy ánh sáng phát ra từ bên trong","Quan sát tác động lên sao, khí nóng và sóng hấp dẫn","Dựa vào màu sắc của bầu trời"],correct:1,why:"Chính xác! Nhiều bằng chứng đến từ tác động hấp dẫn, bức xạ của vật chất xung quanh và sóng hấp dẫn."}];
 let qi=0,answered=false;function renderQuestion(){const q=questions[qi];$("#quizCount").textContent="CÂU "+(qi+1)+" / "+questions.length;$("#quizQuestion").textContent=q.q;$("#feedback").textContent="";$("#nextQuestion").hidden=true;answered=false;$("#answers").innerHTML="";q.a.forEach((label,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=label;b.addEventListener("click",()=>{if(answered)return;answered=true;[...$("#answers").children].forEach((el,j)=>{if(j===q.correct)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("#feedback").textContent=i===q.correct?q.why:"Chưa chính xác. "+q.why;$("#nextQuestion").hidden=false});$("#answers").appendChild(b)})}
 $("#nextQuestion").addEventListener("click",()=>{qi++;if(qi>=questions.length){$("#quizCount").textContent="HOÀN THÀNH";$("#quizQuestion").textContent="Bạn đã đi hết hành trình khám phá!";$("#answers").innerHTML="";$("#feedback").textContent="Hãy thử trình bày lại ba ý chính: chân trời sự kiện, độ cong không-thời gian và bằng chứng quan sát.";$("#nextQuestion").textContent="Làm lại từ đầu";$("#nextQuestion").onclick=()=>{qi=0;$("#nextQuestion").textContent="Câu tiếp theo →";$("#nextQuestion").onclick=null;renderQuestion()}}else renderQuestion()});renderQuestion();
